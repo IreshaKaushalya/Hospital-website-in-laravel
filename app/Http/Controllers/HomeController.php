@@ -24,24 +24,29 @@ class HomeController extends Controller
 {
       public function redirect()
     {
+        if (Auth::id()) {
+            if (Auth::user()->usertype == '0' || Auth::user()->usertype == 0) {
+                $doctor = Doctor::all();
+                return view('user.home', compact('doctor'));
+            } else {
+                $totalDoctors = Doctor::count();
+                $totalAppointments = Appointment::count();
+                $pendingAppointments = Appointment::where('status', 'in progress')->orWhereNull('status')->count();
+                $totalPrescriptions = prescription::count();
+                $recentAppointments = Appointment::latest()->take(5)->get();
+                $doctors = Doctor::latest()->take(5)->get();
 
-        if(Auth::id())
-        {
-            if(Auth::user()->usertype=='0')
-            {
-                $doctor = doctor::all();
-
-                return view('user.home',compact('doctor'));
+                return view('admin.home', compact(
+                    'totalDoctors',
+                    'totalAppointments',
+                    'pendingAppointments',
+                    'totalPrescriptions',
+                    'recentAppointments',
+                    'doctors'
+                ));
             }
-            else
-            {
-                return view('admin.home');
-            }
-
-        }
-        else
-        {
-            return redirect()->back();
+        } else {
+            return redirect('login');
         }
     }
     public function index()
@@ -59,34 +64,54 @@ class HomeController extends Controller
     }
 
     
-public function appointment(Request $request)
-{
-    // Check if the user is authenticated
-    if (!Auth::check()) {
-        return redirect()->route('login'); // Redirect to the login page
+    public function appointment(Request $request)
+    {
+        if (!Auth::check()) {
+            return redirect()->route('login')->with('error', 'Please log in to book an appointment.');
+        }
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'nic' => ['required', 'string', 'regex:/^(?:[0-9]{9}[vVxX]|[0-9]{12})$/'],
+            'email' => 'required|email|max:255',
+            'date' => 'required|date|after_or_equal:today',
+            'doctor' => 'required|string|not_in:---select doctor---,-----Select-----',
+            'number' => [
+                'required',
+                'string',
+                'regex:/^(?:0|\+94)?[1-9][0-9]{8}$/',
+                'not_regex:/^0+$/',
+            ],
+            'message' => 'nullable|string|max:1000',
+        ], [
+            'name.required' => 'Please enter your full name.',
+            'nic.required' => 'Please enter your National Identity Card (NIC) number.',
+            'nic.regex' => 'Please enter a valid NIC number (e.g. 951234567V or 199512345678).',
+            'email.required' => 'Please provide an email address.',
+            'email.email' => 'Please enter a valid email address.',
+            'date.required' => 'Please select an appointment date.',
+            'date.after_or_equal' => 'Appointment date cannot be in the past.',
+            'doctor.required' => 'Please select a specialist doctor.',
+            'doctor.not_in' => 'Please select a valid doctor from the list.',
+            'number.required' => 'Please enter your contact phone number.',
+            'number.regex' => 'Please enter a valid 10-digit phone number (e.g., 0771234567 or +94771234567). Dummy numbers like 000000 are not permitted.',
+            'number.not_regex' => 'Phone number cannot be all zeros.',
+        ]);
+
+        $data = new Appointment;
+        $data->name = $request->name;
+        $data->nic = $request->nic;
+        $data->email = $request->email;
+        $data->date = $request->date;
+        $data->phone = $request->number;
+        $data->doctor = $request->doctor;
+        $data->message = $request->message ?? 'General Consultation';
+        $data->status = 'In progress';
+        $data->user_id = Auth::user()->id;
+        $data->save();
+
+        return redirect()->back()->with('message', 'Appointment request submitted successfully! Our hospital team will contact you shortly to confirm your booking.');
     }
-
-    // Create a new appointment
-    $data = new Appointment;
-
-    // Set appointment details
-    $data->name = $request->name;
-    $data->nic = $request->nic;
-    $data->email = $request->email;
-    $data->date = $request->date;
-    $data->phone = $request->number;
-    $data->doctor = $request->doctor;
-    $data->message = $request->message;
-    $data->status = 'In progress';
-
-    // Associate the appointment with the logged-in user
-    $data->user_id = Auth::user()->id;
-
-    // Save the appointment
-    $data->save();
-
-    return redirect()->back()->with('message', 'Appointment Request Successful. We will contact you soon.');
-}
 
 
    public function myappointment()
@@ -221,19 +246,32 @@ public function appointment(Request $request)
 
 
     public function contact(Request $request)
-{
-    $data = new Contact;
+    {
+        if ($request->isMethod('post')) {
+            $request->validate([
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|max:255',
+                'subject' => 'required|string|max:255',
+                'message' => 'required|string|max:2000',
+            ], [
+                'name.required' => 'Please enter your full name.',
+                'email.required' => 'Please provide your email address.',
+                'email.email' => 'Please enter a valid email address.',
+                'subject.required' => 'Please enter the subject of your inquiry.',
+                'message.required' => 'Please enter your message.',
+            ]);
 
-    $data->name = $request->name;
-    $data->email = $request->email;
-    $data->subject = $request->subject;
-    $data->message = $request->message;
+            $data = new Contact;
+            $data->name = $request->name;
+            $data->email = $request->email;
+            $data->subject = $request->subject;
+            $data->message = $request->message;
+            $data->save();
 
-    $data->save();
+            return redirect()->back()->with('message', 'Thank you for reaching out! Your message has been sent successfully. Our support team will get back to you shortly.');
+        }
 
- 
-        return view('user.contact')->with('message','contact Successfull ... we contact you soon..');
-
+        return view('user.contact');
     }
     
    

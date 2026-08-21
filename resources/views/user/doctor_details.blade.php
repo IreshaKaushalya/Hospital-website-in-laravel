@@ -67,36 +67,46 @@
 
         <div class="collapse navbar-collapse" id="navbarSupport">
           <ul class="navbar-nav ml-auto">
-            <li class="nav-item">
+            <li class="nav-item {{ (Request::is('/') || Request::is('home')) ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('/') }}">Home</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ Request::is('about') ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('about') }}">About Us</a>
             </li>
-            <li class="nav-item active">
+            <li class="nav-item {{ (Request::is('doctor_details') || Request::is('doctor')) ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('doctor_details') }}">Doctors</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ (Request::is('news') || Request::is('news_details')) ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('news') }}">News</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ Request::is('contact') ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('contact') }}">Contact</a>
             </li>
            @if(Route::has('login'))
 
             @auth
 
-             <li class="nav-item">
-              <a class="nav-link" style="background-color: greenyellow; color: white;"href="{{url('myappointment')}}">My Appointment</a>
+            <li class="nav-item ml-lg-2 {{ Request::is('myappointment') ? 'active' : '' }}">
+              <a class="nav-link font-weight-bold px-3 py-2" style="{{ Request::is('myappointment') ? 'background-color: #00D9A5; color: #ffffff !important;' : 'border: 1.5px solid #00D9A5; color: #00D9A5 !important; background: transparent;' }} border-radius: 20px; font-size: 0.88rem;" href="{{ url('myappointment') }}">My Appointment</a>
             </li>
 
-            <li class="nav-item">
-              <a class="btn btn-primary ml-lg-3" href="{{url('mypriscription')}}">My Prescription</a>
+            <li class="nav-item ml-lg-2 {{ Request::is('mypriscription') ? 'active' : '' }}">
+              <a class="nav-link font-weight-bold px-3 py-2" style="{{ Request::is('mypriscription') ? 'background-color: #00D9A5; color: #ffffff !important;' : 'border: 1.5px solid #00D9A5; color: #00D9A5 !important; background: transparent;' }} border-radius: 20px; font-size: 0.88rem;" href="{{ url('mypriscription') }}">My Prescription</a>
             </li>
 
-          <x-app-layout>
-          </x-app-layout>
-
+            <li class="nav-item dropdown ml-lg-3">
+              <a class="nav-link dropdown-toggle text-dark font-weight-bold" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                {{ Auth::user()->name }}
+              </a>
+              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                <a class="dropdown-item" href="{{ route('profile.show') }}">Profile</a>
+                <div class="dropdown-divider"></div>
+                <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                  @csrf
+                  <button type="submit" class="dropdown-item text-danger" style="cursor: pointer; background: none; border: none; width: 100%; text-align: left; padding: 0.25rem 1.5rem;">Logout</button>
+                </form>
+              </div>
+            </li>
 
             @else
 
@@ -104,8 +114,7 @@
               <a class="btn btn-primary ml-lg-3" href="{{route('login')}}">Login</a>
             </li>
 
-
-             <li class="nav-item">
+            <li class="nav-item">
               <a class="btn btn-primary ml-lg-3" href="{{route('register')}}">Register</a>
             </li>
 

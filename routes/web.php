@@ -26,12 +26,12 @@ Route::get('/prescription',[HomeController::class,'prescription']);
 
 Route::get('/doctor_details',[HomeController::class,'doctor_details']);
 
-Route::get('/home',[HomeController::class,'redirect'])->middleware('auth','verified');
+Route::get('/home', [HomeController::class, 'redirect'])->middleware('auth')->name('home');
 
-
-
-Route::middleware(['auth:sanctum',config('jetstream.auth_session'),'verified',])->group(function () {
-Route::get('/dashboard', function () {return view('dashboard');})->name('dashboard');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', function () {
+        return redirect('/home');
+    })->name('dashboard');
 });
 
 

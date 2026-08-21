@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../assets/vendor/animate/animate.css">
 
   <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 
@@ -80,19 +81,19 @@
 
         <div class="collapse navbar-collapse" id="navbarSupport">
           <ul class="navbar-nav ml-auto">
-            <li class="nav-item active">
+            <li class="nav-item {{ (Request::is('/') || Request::is('home')) ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('/') }}">Home</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ Request::is('about') ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('about') }}">About Us</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ (Request::is('doctor_details') || Request::is('doctor')) ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('doctor_details') }}">Doctors</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ (Request::is('news') || Request::is('news_details')) ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('news') }}">News</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ Request::is('contact') ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('contact') }}">Contact</a>
             </li>
            
@@ -101,20 +102,27 @@
 
             @auth
 
-            <li class="nav-item">
-              <a class="nav-link" style="background-color: lightgreen; color: white;"href="{{url('myappointment')}}">My Appointment</a>
+            <li class="nav-item ml-lg-2 {{ Request::is('myappointment') ? 'active' : '' }}">
+              <a class="nav-link font-weight-bold px-3 py-2" style="{{ Request::is('myappointment') ? 'background-color: #00D9A5; color: #ffffff !important;' : 'border: 1.5px solid #00D9A5; color: #00D9A5 !important; background: transparent;' }} border-radius: 20px; font-size: 0.88rem;" href="{{ url('myappointment') }}">My Appointment</a>
             </li>
 
-
-
-            <li class="nav-item">
-              <a class="btn btn-primary ml-lg-3" href="{{url('mypriscription')}}">My Prescription</a>
+            <li class="nav-item ml-lg-2 {{ Request::is('mypriscription') ? 'active' : '' }}">
+              <a class="nav-link font-weight-bold px-3 py-2" style="{{ Request::is('mypriscription') ? 'background-color: #00D9A5; color: #ffffff !important;' : 'border: 1.5px solid #00D9A5; color: #00D9A5 !important; background: transparent;' }} border-radius: 20px; font-size: 0.88rem;" href="{{ url('mypriscription') }}">My Prescription</a>
             </li>
 
-
-          <x-app-layout>
-          </x-app-layout>
-
+            <li class="nav-item dropdown ml-lg-3">
+              <a class="nav-link dropdown-toggle text-dark font-weight-bold" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                {{ Auth::user()->name }}
+              </a>
+              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                <a class="dropdown-item" href="{{ route('profile.show') }}">Profile</a>
+                <div class="dropdown-divider"></div>
+                <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                  @csrf
+                  <button type="submit" class="dropdown-item text-danger" style="cursor: pointer; background: none; border: none; width: 100%; text-align: left; padding: 0.25rem 1.5rem;">Logout</button>
+                </form>
+              </div>
+            </li>
 
             @else
 
@@ -122,8 +130,7 @@
               <a class="btn btn-primary ml-lg-3" href="{{route('login')}}">Login</a>
             </li>
 
-
-             <li class="nav-item">
+            <li class="nav-item">
               <a class="btn btn-primary ml-lg-3" href="{{route('register')}}">Register</a>
             </li>
 
@@ -137,12 +144,21 @@
     </nav>
   </header>
 
-  <div class="page-hero bg-image overlay-dark" style="background-image: url(../assets/img/bg_image_1.jpg);">
+  <div class="page-hero bg-image overlay-dark" style="background-image: url(../assets/img/bg_image_1.jpg); padding: 120px 0;">
     <div class="hero-section">
       <div class="container text-center wow zoomIn">
-        <span class="subhead">Let's make your life happier</span>
-        <h1 class="display-4">Healthy Living</h1>
-        <a href="#" class="btn btn-primary">Let's Consult</a>
+        <span class="subhead font-weight-bold text-uppercase d-inline-block mb-3 px-3 py-1 rounded-pill" style="letter-spacing: 2px; color: #00D9A5; background-color: rgba(0, 217, 165, 0.15);">
+          Advanced Healthcare & Compassionate Service
+        </span>
+        <h1 class="display-4 font-weight-bold text-white mb-4">Dedicated to Your Health & Well-being</h1>
+        <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center" style="gap: 12px;">
+          <a href="#appointment-section" class="btn font-weight-bold px-4 py-3 text-white shadow-lg" style="background-color: #00D9A5; border: none; border-radius: 30px; font-size: 1.05rem; letter-spacing: 0.5px; min-width: 200px; transition: transform 0.2s ease;">
+            <i class="fa-solid fa-calendar-check mr-2"></i> Book Consultation
+          </a>
+          <a href="{{ url('doctor_details') }}" class="btn btn-outline-light font-weight-bold px-4 py-3" style="border-radius: 30px; font-size: 1.05rem; border-width: 2px; min-width: 200px;">
+            <i class="fa-solid fa-user-doctor mr-2"></i> Specialist Doctors
+          </a>
+        </div>
       </div>
     </div>
   </div>

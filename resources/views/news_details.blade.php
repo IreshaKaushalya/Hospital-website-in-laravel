@@ -19,6 +19,39 @@
   <link rel="stylesheet" href="../assets/vendor/animate/animate.css">
 
   <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    .topic-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 30px;
+      text-decoration: none !important;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    }
+    .topic-pill-badge:hover {
+      background: #ffffff;
+      color: #00D9A5 !important;
+      border-color: #00D9A5;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 217, 165, 0.2);
+    }
+    .topic-pill-badge i {
+      font-size: 0.9rem;
+      transition: transform 0.25s ease;
+    }
+    .topic-pill-badge:hover i {
+      transform: scale(1.2);
+    }
+  </style>
 </head>
 <body>
 
@@ -189,76 +222,110 @@
               </form>
             </div>
             <div class="sidebar-block">
-              <h3 class="sidebar-title">Categories</h3>
+              <h3 class="sidebar-title">Medical Categories</h3>
               <ul class="categories">
-                <li><a href="#">Food <span>12</span></a></li>
-                <li><a href="#">Dish <span>22</span></a></li>
-                <li><a href="#">Desserts <span>37</span></a></li>
-                <li><a href="#">Drinks <span>42</span></a></li>
-                <li><a href="#">Ocassion <span>14</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-heart-pulse text-danger mr-2"></i> Cardiology & Heart Health <span>14</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-brain text-primary mr-2"></i> Neurology & Brain Care <span>8</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-child text-warning mr-2"></i> Pediatrics & Child Wellness <span>19</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-bone text-info mr-2"></i> Orthopedics & Joint Care <span>12</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-stethoscope text-success mr-2"></i> General Medicine & Wellness <span>25</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-pills text-purple mr-2" style="color: #8b5cf6;"></i> Pharmacy & Medication <span>18</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-truck-medical text-danger mr-2"></i> Emergency & Trauma Care <span>6</span></a></li>
               </ul>
             </div>
 
             <div class="sidebar-block">
-              <h3 class="sidebar-title">Recent Blog</h3>
+              <h3 class="sidebar-title">Recent Health Articles</h3>
               <div class="blog-item">
-                <a class="post-thumb" href="">
-                  <img src="../assets/img/blog/blog_1.jpg" alt="">
+                <a class="post-thumb" href="{{ url('news_details') }}">
+                  <img src="../assets/img/blog/blog_1.jpg" alt="Heart Care" style="border-radius: 8px;">
                 </a>
                 <div class="content">
-                  <h5 class="post-title"><a href="#">Even the all-powerful Pointing has no control</a></h5>
+                  <h5 class="post-title"><a href="{{ url('news_details') }}">Preventing Cardiovascular Risks: Key Doctor Recommendations</a></h5>
                   <div class="meta">
-                    <a href="#"><span class="mai-calendar"></span> July 12, 2018</a>
-                    <a href="#"><span class="mai-person"></span> Admin</a>
-                    <a href="#"><span class="mai-chatbubbles"></span> 19</a>
+                    <a href="#"><span class="mai-calendar"></span> May 15, 2024</a>
+                    <a href="#"><span class="mai-person"></span> Dr. Silva</a>
                   </div>
                 </div>
               </div>
               <div class="blog-item">
-                <a class="post-thumb" href="">
-                  <img src="../assets/img/blog/blog_2.jpg" alt="">
+                <a class="post-thumb" href="{{ url('news_details') }}">
+                  <img src="../assets/img/blog/blog_2.jpg" alt="Child Health" style="border-radius: 8px;">
                 </a>
                 <div class="content">
-                  <h5 class="post-title"><a href="#">Even the all-powerful Pointing has no control</a></h5>
+                  <h5 class="post-title"><a href="{{ url('news_details') }}">Child Wellness & Essential Immunization Guidelines</a></h5>
                   <div class="meta">
-                    <a href="#"><span class="mai-calendar"></span> July 12, 2018</a>
-                    <a href="#"><span class="mai-person"></span> Admin</a>
-                    <a href="#"><span class="mai-chatbubbles"></span> 19</a>
+                    <a href="#"><span class="mai-calendar"></span> Apr 28, 2024</a>
+                    <a href="#"><span class="mai-person"></span> Pediatric Team</a>
                   </div>
                 </div>
               </div>
               <div class="blog-item">
-                <a class="post-thumb" href="">
-                  <img src="../assets/img/blog/blog_3.jpg" alt="">
+                <a class="post-thumb" href="{{ url('news_details') }}">
+                  <img src="../assets/img/blog/blog_3.jpg" alt="Healthy Living" style="border-radius: 8px;">
                 </a>
                 <div class="content">
-                  <h5 class="post-title"><a href="#">Even the all-powerful Pointing has no control</a></h5>
+                  <h5 class="post-title"><a href="{{ url('news_details') }}">Nutrition & Exercise: Building Lifelong Immunity</a></h5>
                   <div class="meta">
-                    <a href="#"><span class="mai-calendar"></span> July 12, 2018</a>
-                    <a href="#"><span class="mai-person"></span> Admin</a>
-                    <a href="#"><span class="mai-chatbubbles"></span> 19</a>
+                    <a href="#"><span class="mai-calendar"></span> Mar 10, 2024</a>
+                    <a href="#"><span class="mai-person"></span> Chief Physician</a>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="sidebar-block">
-              <h3 class="sidebar-title">Tag Cloud</h3>
-              <div class="tagcloud">
-                <a href="#" class="tag-cloud-link">dish</a>
-                <a href="#" class="tag-cloud-link">menu</a>
-                <a href="#" class="tag-cloud-link">food</a>
-                <a href="#" class="tag-cloud-link">sweet</a>
-                <a href="#" class="tag-cloud-link">tasty</a>
-                <a href="#" class="tag-cloud-link">delicious</a>
-                <a href="#" class="tag-cloud-link">desserts</a>
-                <a href="#" class="tag-cloud-link">drinks</a>
+              <h3 class="sidebar-title">
+                <i class="fa-solid fa-tags text-primary mr-1"></i> Healthcare Topics
+              </h3>
+              <div class="d-flex flex-wrap" style="gap: 8px;">
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-heart-pulse text-danger"></i> Cardiology
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-brain text-primary"></i> Neurology
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-child text-warning"></i> Pediatrics
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-bone text-info"></i> Orthopedics
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-pills" style="color: #8b5cf6;"></i> Pharmacy
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-syringe text-success"></i> Vaccination
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-microscope text-primary"></i> Diagnostics
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-kit-medical text-danger"></i> First Aid
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-apple-whole text-success"></i> Nutrition
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-spa" style="color: #06b6d4;"></i> Mental Health
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-tooth text-info"></i> Dental Care
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-eye text-primary"></i> Ophthalmology
+                </a>
               </div>
             </div>
 
-            <div class="sidebar-block">
-              <h3 class="sidebar-title">Paragraph</h3>
-              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus itaque, autem necessitatibus voluptate quod mollitia delectus aut, sunt placeat nam vero culpa sapiente consectetur similique, inventore eos fugit cupiditate numquam!</p>
+            <div class="sidebar-block" style="background: linear-gradient(135deg, rgba(0, 217, 165, 0.08) 0%, rgba(5, 150, 105, 0.05) 100%); border-radius: 12px; border-left: 4px solid #00D9A5;">
+              <h3 class="sidebar-title text-dark font-weight-bold">24/7 Medical Advisory</h3>
+              <p class="text-muted" style="font-size: 0.92rem;">
+                One-Health Hospital provides around-the-clock emergency support, modern laboratory diagnostics, and specialized clinical consultations for all patients.
+              </p>
+              <a href="tel:1990" class="btn btn-outline-danger btn-sm font-weight-bold" style="border-radius: 20px;">
+                <i class="fa-solid fa-phone mr-1"></i> Emergency: 1990
+              </a>
             </div>
           </div>
         </div> 

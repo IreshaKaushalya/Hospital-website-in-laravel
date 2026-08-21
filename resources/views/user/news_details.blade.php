@@ -19,6 +19,39 @@
   <link rel="stylesheet" href="../assets/vendor/animate/animate.css">
 
   <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    .topic-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 30px;
+      text-decoration: none !important;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    }
+    .topic-pill-badge:hover {
+      background: #ffffff;
+      color: #00D9A5 !important;
+      border-color: #00D9A5;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 217, 165, 0.2);
+    }
+    .topic-pill-badge i {
+      font-size: 0.9rem;
+      transition: transform 0.25s ease;
+    }
+    .topic-pill-badge:hover i {
+      transform: scale(1.2);
+    }
+  </style>
 </head>
 <body>
 
@@ -67,41 +100,47 @@
 
         <div class="collapse navbar-collapse" id="navbarSupport">
           <ul class="navbar-nav ml-auto">
-            <li class="nav-item">
+            <li class="nav-item {{ (Request::is('/') || Request::is('home')) ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('/') }}">Home</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ Request::is('about') ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('about') }}">About Us</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ (Request::is('doctor_details') || Request::is('doctor')) ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('doctor_details') }}">Doctors</a>
             </li>
-            <li class="nav-item active">
+            <li class="nav-item {{ (Request::is('news') || Request::is('news_details')) ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('news') }}">News</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item {{ Request::is('contact') ? 'active' : '' }}">
               <a class="nav-link" href="{{ url('contact') }}">Contact</a>
             </li>
             
-           
             @if(Route::has('login'))
 
             @auth
 
-            <li class="nav-item">
-              <a class="nav-link" style="background-color: lightgreen; color: white;"href="{{url('myappointment')}}">My Appointment</a>
+            <li class="nav-item ml-lg-2 {{ Request::is('myappointment') ? 'active' : '' }}">
+              <a class="nav-link font-weight-bold px-3 py-2" style="{{ Request::is('myappointment') ? 'background-color: #00D9A5; color: #ffffff !important;' : 'border: 1.5px solid #00D9A5; color: #00D9A5 !important; background: transparent;' }} border-radius: 20px; font-size: 0.88rem;" href="{{ url('myappointment') }}">My Appointment</a>
             </li>
 
-
-
-            <li class="nav-item">
-              <a class="btn btn-primary ml-lg-3" href="{{url('mypriscription')}}">My Prescription</a>
+            <li class="nav-item ml-lg-2 {{ Request::is('mypriscription') ? 'active' : '' }}">
+              <a class="nav-link font-weight-bold px-3 py-2" style="{{ Request::is('mypriscription') ? 'background-color: #00D9A5; color: #ffffff !important;' : 'border: 1.5px solid #00D9A5; color: #00D9A5 !important; background: transparent;' }} border-radius: 20px; font-size: 0.88rem;" href="{{ url('mypriscription') }}">My Prescription</a>
             </li>
 
-
-          <x-app-layout>
-          </x-app-layout>
-
+            <li class="nav-item dropdown ml-lg-3">
+              <a class="nav-link dropdown-toggle text-dark font-weight-bold" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                {{ Auth::user()->name }}
+              </a>
+              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                <a class="dropdown-item" href="{{ route('profile.show') }}">Profile</a>
+                <div class="dropdown-divider"></div>
+                <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                  @csrf
+                  <button type="submit" class="dropdown-item text-danger" style="cursor: pointer; background: none; border: none; width: 100%; text-align: left; padding: 0.25rem 1.5rem;">Logout</button>
+                </form>
+              </div>
+            </li>
 
             @else
 
@@ -109,8 +148,7 @@
               <a class="btn btn-primary ml-lg-3" href="{{route('login')}}">Login</a>
             </li>
 
-
-             <li class="nav-item">
+            <li class="nav-item">
               <a class="btn btn-primary ml-lg-3" href="{{route('register')}}">Register</a>
             </li>
 
@@ -145,33 +183,32 @@
             <div class="post-thumb">
               <img src="../assets/img/blog/blog_1.jpg" alt="">
             </div>
-            <div class="post-meta">
-              <div class="post-author">
-                <span class="text-grey">By</span> <a href="#">Admin</a>  
+            <div class="post-meta py-3 border-bottom mb-3" style="font-size: 0.88rem;">
+              <div class="post-author d-inline mr-3">
+                <span class="text-muted">By</span> <strong class="text-dark">Dr. Silva (Chief Consultant)</strong>  
               </div>
-              <span class="divider">|</span>
-              <div class="post-date">
-                <a href="#">22 Jan, 2018</a>
+              <span class="text-muted mr-3">|</span>
+              <div class="post-date d-inline mr-3">
+                <i class="fa-regular fa-calendar text-primary mr-1"></i> <span>May 15, 2024</span>
               </div>
-              <span class="divider">|</span>
-              <div>
-                <a href="#">StreetStyle</a>, <a href="#">Fashion</a>, <a href="#">Couple</a>  
-              </div>
-              <span class="divider">|</span>
-              <div class="post-comment-count">
-                <a href="#">8 Comments</a>
+              <span class="text-muted mr-3">|</span>
+              <div class="d-inline mr-3">
+                <span class="badge badge-success px-2 py-1" style="background-color: #d1fae5; color: #065f46;">Cardiology</span>
+                <span class="badge badge-primary px-2 py-1">Preventive Health</span>
               </div>
             </div>
-            <h2 class="post-title h1">List of Countries without Coronavirus case</h2>
-            <div class="post-content">
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc sit amet est vel orci luctus sollicitudin. Duis eleifend vestibulum justo, varius semper lacus condimentum dictum. Donec pulvinar a magna ut malesuada. In posuere felis diam, vel sodales metus accumsan in. Duis viverra dui eu pharetra pellentesque. Donec a eros leo. Quisque sed ligula vitae lorem efficitur faucibus. Praesent sit amet imperdiet ante. Nulla id tellus auctor, dictum libero a, malesuada nisi. Nulla in porta nibh, id vestibulum ipsum. Praesent dapibus tempus erat quis aliquet. Donec ac purus id sapien condimentum feugiat.</p>
+            <h2 class="post-title font-weight-bold text-dark mb-4">Essential Preventive Healthcare: Doctor-Approved Guidelines for Long-Term Wellness</h2>
+            <div class="post-content" style="font-size: 1.02rem; line-height: 1.8; color: #334155;">
+              <p>Maintaining a proactive approach to your personal health is the cornerstone of longevity and quality of life. Modern medical research highlights that over 80% of premature cardiovascular events and metabolic conditions can be prevented through timely clinical screenings, routine blood pressure monitoring, and structured lifestyle interventions.</p>
 
-              <p>Praesent vel mi bibendum, finibus leo ac, condimentum arcu. Pellentesque sem ex, tristique sit amet suscipit in, mattis imperdiet enim. Integer tempus justo nec velit fringilla, eget eleifend neque blandit. Sed tempor magna sed congue auctor. Mauris eu turpis eget tortor ultricies elementum. Phasellus vel placerat orci, a venenatis justo. Phasellus faucibus venenatis nisl vitae vestibulum. Praesent id nibh arcu. Vivamus sagittis accumsan felis, quis vulputate</p>
+              <p>At One-Health Hospital, our multidisciplinary team of specialist physicians emphasizes regular annual health checks, balanced clinical nutrition, and personalized cardiovascular assessments. By detecting potential risk factors early, our patients receive tailored healthcare pathways before symptoms escalate into critical medical emergencies.</p>
             </div>
-            <div class="post-tags">
-              <a href="#" class="tag-link">LifeStyle</a>
-              <a href="#" class="tag-link">Food</a>
-              <a href="#" class="tag-link">Coronavirus</a>
+            <div class="post-tags mt-4 pt-3 border-top">
+              <span class="font-weight-bold text-dark mr-2"><i class="fa-solid fa-tags text-primary mr-1"></i> Tags:</span>
+              <a href="#" class="badge badge-light px-3 py-2 text-dark border mr-1">Cardiology</a>
+              <a href="#" class="badge badge-light px-3 py-2 text-dark border mr-1">Preventive Care</a>
+              <a href="#" class="badge badge-light px-3 py-2 text-dark border mr-1">Healthy Living</a>
+              <a href="#" class="badge badge-light px-3 py-2 text-dark border">Nutrition</a>
             </div>
           </article> <!-- .blog-details -->
 
@@ -189,76 +226,110 @@
               </form>
             </div>
             <div class="sidebar-block">
-              <h3 class="sidebar-title">Categories</h3>
+              <h3 class="sidebar-title">Medical Categories</h3>
               <ul class="categories">
-                <li><a href="#">Food <span>12</span></a></li>
-                <li><a href="#">Dish <span>22</span></a></li>
-                <li><a href="#">Desserts <span>37</span></a></li>
-                <li><a href="#">Drinks <span>42</span></a></li>
-                <li><a href="#">Ocassion <span>14</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-heart-pulse text-danger mr-2"></i> Cardiology & Heart Health <span>14</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-brain text-primary mr-2"></i> Neurology & Brain Care <span>8</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-child text-warning mr-2"></i> Pediatrics & Child Wellness <span>19</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-bone text-info mr-2"></i> Orthopedics & Joint Care <span>12</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-stethoscope text-success mr-2"></i> General Medicine & Wellness <span>25</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-pills text-purple mr-2" style="color: #8b5cf6;"></i> Pharmacy & Medication <span>18</span></a></li>
+                <li><a href="#"><i class="fa-solid fa-truck-medical text-danger mr-2"></i> Emergency & Trauma Care <span>6</span></a></li>
               </ul>
             </div>
 
             <div class="sidebar-block">
-              <h3 class="sidebar-title">Recent Blog</h3>
+              <h3 class="sidebar-title">Recent Health Articles</h3>
               <div class="blog-item">
-                <a class="post-thumb" href="">
-                  <img src="../assets/img/blog/blog_1.jpg" alt="">
+                <a class="post-thumb" href="{{ url('news_details') }}">
+                  <img src="../assets/img/blog/blog_1.jpg" alt="Heart Care" style="border-radius: 8px;">
                 </a>
                 <div class="content">
-                  <h5 class="post-title"><a href="#">Even the all-powerful Pointing has no control</a></h5>
+                  <h5 class="post-title"><a href="{{ url('news_details') }}">Preventing Cardiovascular Risks: Key Doctor Recommendations</a></h5>
                   <div class="meta">
-                    <a href="#"><span class="mai-calendar"></span> July 12, 2018</a>
-                    <a href="#"><span class="mai-person"></span> Admin</a>
-                    <a href="#"><span class="mai-chatbubbles"></span> 19</a>
+                    <a href="#"><span class="mai-calendar"></span> May 15, 2024</a>
+                    <a href="#"><span class="mai-person"></span> Dr. Silva</a>
                   </div>
                 </div>
               </div>
               <div class="blog-item">
-                <a class="post-thumb" href="">
-                  <img src="../assets/img/blog/blog_2.jpg" alt="">
+                <a class="post-thumb" href="{{ url('news_details') }}">
+                  <img src="../assets/img/blog/blog_2.jpg" alt="Child Health" style="border-radius: 8px;">
                 </a>
                 <div class="content">
-                  <h5 class="post-title"><a href="#">Even the all-powerful Pointing has no control</a></h5>
+                  <h5 class="post-title"><a href="{{ url('news_details') }}">Child Wellness & Essential Immunization Guidelines</a></h5>
                   <div class="meta">
-                    <a href="#"><span class="mai-calendar"></span> July 12, 2018</a>
-                    <a href="#"><span class="mai-person"></span> Admin</a>
-                    <a href="#"><span class="mai-chatbubbles"></span> 19</a>
+                    <a href="#"><span class="mai-calendar"></span> Apr 28, 2024</a>
+                    <a href="#"><span class="mai-person"></span> Pediatric Team</a>
                   </div>
                 </div>
               </div>
               <div class="blog-item">
-                <a class="post-thumb" href="">
-                  <img src="../assets/img/blog/blog_3.jpg" alt="">
+                <a class="post-thumb" href="{{ url('news_details') }}">
+                  <img src="../assets/img/blog/blog_3.jpg" alt="Healthy Living" style="border-radius: 8px;">
                 </a>
                 <div class="content">
-                  <h5 class="post-title"><a href="#">Even the all-powerful Pointing has no control</a></h5>
+                  <h5 class="post-title"><a href="{{ url('news_details') }}">Nutrition & Exercise: Building Lifelong Immunity</a></h5>
                   <div class="meta">
-                    <a href="#"><span class="mai-calendar"></span> July 12, 2018</a>
-                    <a href="#"><span class="mai-person"></span> Admin</a>
-                    <a href="#"><span class="mai-chatbubbles"></span> 19</a>
+                    <a href="#"><span class="mai-calendar"></span> Mar 10, 2024</a>
+                    <a href="#"><span class="mai-person"></span> Chief Physician</a>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="sidebar-block">
-              <h3 class="sidebar-title">Tag Cloud</h3>
-              <div class="tagcloud">
-                <a href="#" class="tag-cloud-link">dish</a>
-                <a href="#" class="tag-cloud-link">menu</a>
-                <a href="#" class="tag-cloud-link">food</a>
-                <a href="#" class="tag-cloud-link">sweet</a>
-                <a href="#" class="tag-cloud-link">tasty</a>
-                <a href="#" class="tag-cloud-link">delicious</a>
-                <a href="#" class="tag-cloud-link">desserts</a>
-                <a href="#" class="tag-cloud-link">drinks</a>
+              <h3 class="sidebar-title">
+                <i class="fa-solid fa-tags text-primary mr-1"></i> Healthcare Topics
+              </h3>
+              <div class="d-flex flex-wrap" style="gap: 8px;">
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-heart-pulse text-danger"></i> Cardiology
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-brain text-primary"></i> Neurology
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-child text-warning"></i> Pediatrics
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-bone text-info"></i> Orthopedics
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-pills" style="color: #8b5cf6;"></i> Pharmacy
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-syringe text-success"></i> Vaccination
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-microscope text-primary"></i> Diagnostics
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-kit-medical text-danger"></i> First Aid
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-apple-whole text-success"></i> Nutrition
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-spa" style="color: #06b6d4;"></i> Mental Health
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-tooth text-info"></i> Dental Care
+                </a>
+                <a href="#" class="topic-pill-badge">
+                  <i class="fa-solid fa-eye text-primary"></i> Ophthalmology
+                </a>
               </div>
             </div>
 
-            <div class="sidebar-block">
-              <h3 class="sidebar-title">Paragraph</h3>
-              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus itaque, autem necessitatibus voluptate quod mollitia delectus aut, sunt placeat nam vero culpa sapiente consectetur similique, inventore eos fugit cupiditate numquam!</p>
+            <div class="sidebar-block" style="background: linear-gradient(135deg, rgba(0, 217, 165, 0.08) 0%, rgba(5, 150, 105, 0.05) 100%); border-radius: 12px; border-left: 4px solid #00D9A5;">
+              <h3 class="sidebar-title text-dark font-weight-bold">24/7 Medical Advisory</h3>
+              <p class="text-muted" style="font-size: 0.92rem;">
+                One-Health Hospital provides around-the-clock emergency support, modern laboratory diagnostics, and specialized clinical consultations for all patients.
+              </p>
+              <a href="tel:1990" class="btn btn-outline-danger btn-sm font-weight-bold" style="border-radius: 20px;">
+                <i class="fa-solid fa-phone mr-1"></i> Emergency: 1990
+              </a>
             </div>
           </div>
         </div> 
