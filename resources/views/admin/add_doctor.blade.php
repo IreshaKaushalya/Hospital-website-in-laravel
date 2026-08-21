@@ -73,7 +73,7 @@
 
                     <!-- Doctor Name -->
                     <div class="form-group mb-3">
-                      <label for="name" class="text-white font-weight-bold">Doctor Full Name <span class="text-danger">*</span></label>
+                      <label for="name" class="text-white font-weight-bold">Doctor Name <span class="text-danger">*</span></label>
                       <input type="text" class="form-control text-white @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name') }}" placeholder="Dr. John Doe" required>
                       @error('name')
                         <div class="invalid-feedback d-block">{{ $message }}</div>
